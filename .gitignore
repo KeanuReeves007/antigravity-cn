@@ -1,0 +1,5 @@
+# Antigravity 原版专有文件，不随仓库分发
+backup/
+antigravity_extracted/
+agy_webapp/
+patch/app.asar.new

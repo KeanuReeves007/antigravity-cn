@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Translator Test</title></head>
+<body>
+  <h1>Settings</h1>
+  <button id="b1">Save changes</button>
+  <button id="b2">Cancel</button>
+  <div id="tip" title="Provide Feedback">hover me</div>
+  <input id="inp" placeholder="Search">
+  <div id="frag"></div>
+  <div id="scroll"></div>
+  <div id="quota">Your quota for Gemini has been reached. Switch to another available model to continue.</div>
+  <kbd id="k1">Enter</kbd>
+  <code id="c1">Save changes</code>
+  <pre id="p1">Cancel</pre>
+  <div id="ce" contenteditable="true">Cancel</div>
+  <div id="dyn"></div>
+  <script>
+    // 模拟 React 插值拆分文本节点
+    const f = document.getElementById('frag');
+    f.appendChild(document.createTextNode('5'));
+    f.appendChild(document.createTextNode(' minutes ago'));
+    const s = document.getElementById('scroll');
+    s.appendChild(document.createTextNode('Scroll to Bottom ('));
+    s.appendChild(document.createTextNode('3'));
+    s.appendChild(document.createTextNode(' unread)'));
+    setTimeout(() => {
+      const b = document.createElement('button');
+      b.id = 'b3'; b.textContent = 'Delete';
+      document.getElementById('dyn').appendChild(b);
+      const t = document.getElementById('b1');
+      t.textContent = 'Copied';
+    }, 300);
+  </script>
+  <script src="/zh_translator.js"></script>
+</body>
+</html>
