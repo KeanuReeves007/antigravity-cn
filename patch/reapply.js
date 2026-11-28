@@ -12,6 +12,7 @@ try { running = execSync('tasklist /FI "IMAGENAME eq Antigravity.exe" /NH', { en
 if (/Antigravity\.exe/i.test(running)) { console.error('请先完全退出 Antigravity。'); process.exit(1); }
 
 // 1. 用当前安装版本刷新备份
+fs.mkdirSync(path.join(ROOT, 'backup'), { recursive: true });
 fs.copyFileSync(TARGET, path.join(ROOT, 'backup', 'app.asar.orig'));
 
 // 2. 重新解包 dist（覆盖旧解包目录）
