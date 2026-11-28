@@ -2,11 +2,8 @@
 // 用法: node patch/apply_inject.js
 const fs = require('fs');
 const path = require('path');
-const MAIN = path.join(__dirname, '..', 'antigravity_extracted', 'dist', 'main.js');
-let src = fs.readFileSync(MAIN, 'utf8');
 
 const MARK = '// === AGY-ZH 汉化补丁开始 ===';
-if (src.includes(MARK)) { console.log('注入钩子已存在，跳过'); process.exit(0); }
 
 const HOOK = `${MARK}
 electron_1.app.commandLine.appendSwitch('lang', 'zh-CN');
@@ -37,7 +34,15 @@ try {
 `;
 
 const ANCHOR = 'const gotTheLock = electron_1.app.requestSingleInstanceLock();';
-if (!src.includes(ANCHOR)) { console.error('找不到注入锚点'); process.exit(1); }
-src = src.replace(ANCHOR, HOOK + ANCHOR);
-fs.writeFileSync(MAIN, src);
-console.log('注入完成');
+
+module.exports = { MARK, HOOK, ANCHOR };
+
+if (require.main === module) {
+    const MAIN = path.join(__dirname, '..', 'antigravity_extracted', 'dist', 'main.js');
+    let src = fs.readFileSync(MAIN, 'utf8');
+    if (src.includes(MARK)) { console.log('注入钩子已存在，跳过'); process.exit(0); }
+    if (!src.includes(ANCHOR)) { console.error('找不到注入锚点'); process.exit(1); }
+    src = src.replace(ANCHOR, HOOK + ANCHOR);
+    fs.writeFileSync(MAIN, src);
+    console.log('注入完成');
+}

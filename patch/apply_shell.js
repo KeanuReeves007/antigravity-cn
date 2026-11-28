@@ -221,15 +221,19 @@ const R = [
   ['remote/sshPrompts.js', "\"The ssh prompt window didn't load.\"", "\"SSH 提示窗口未能加载。\""],
 ];
 
-let ok = 0, miss = 0;
-const misses = [];
-for (const [file, from, to, all] of R) {
-  const p = path.join(ROOT, file);
-  let src = fs.readFileSync(p, 'utf8');
-  if (!src.includes(from)) { miss++; misses.push(`${file}: ${from.slice(0, 70)}`); continue; }
-  src = all ? src.split(from).join(to) : src.replace(from, to);
-  fs.writeFileSync(p, src);
-  ok++;
+module.exports = R;
+
+if (require.main === module) {
+  let ok = 0, miss = 0;
+  const misses = [];
+  for (const [file, from, to, all] of R) {
+    const p = path.join(ROOT, file);
+    let src = fs.readFileSync(p, 'utf8');
+    if (!src.includes(from)) { miss++; misses.push(`${file}: ${from.slice(0, 70)}`); continue; }
+    src = all ? src.split(from).join(to) : src.replace(from, to);
+    fs.writeFileSync(p, src);
+    ok++;
+  }
+  console.log(`applied: ${ok}, missed: ${miss}`);
+  if (misses.length) console.log('MISSED:\n' + misses.join('\n'));
 }
-console.log(`applied: ${ok}, missed: ${miss}`);
-if (misses.length) console.log('MISSED:\n' + misses.join('\n'));

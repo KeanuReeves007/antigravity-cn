@@ -17,6 +17,20 @@
 
 ## 快速开始
 
+### 方式一：一键 exe（推荐，无需任何环境）
+
+1. 到 [Releases](https://github.com/KeanuReeves007/antigravity-cn/releases) 下载 `AntigravityCN-Patch.exe`
+2. 完全退出 Antigravity（托盘图标右键 → 退出，不能只关窗口）
+3. 双击运行，按提示操作，完成后按回车直接启动 Antigravity
+
+exe 内置全部词典和补丁逻辑，全自动完成解包 → 汉化 → 校验 → 安装，并自动备份原版。
+
+- **恢复原版**：在 exe 所在目录打开终端运行 `AntigravityCN-Patch.exe --restore`
+- **首次运行提示**：exe 未购买代码签名证书，Windows SmartScreen 可能提示"已保护你的电脑"，点 **更多信息 → 仍要运行** 即可；介意的用户可用方式二从源码运行
+- 应用更新后汉化被覆盖时，重新双击 exe 即可
+
+### 方式二：从源码运行（需要 Node.js）
+
 ```bat
 git clone https://github.com/KeanuReeves007/antigravity-cn.git
 cd antigravity-cn
@@ -42,7 +56,8 @@ node patch\reapply.js
 
 ## 回滚
 
-安装脚本每次都会在被覆盖的文件旁留下备份：
+- **exe 用户**：运行 `AntigravityCN-Patch.exe --restore`，自动还原最近一次备份
+- **源码用户**：安装脚本每次都会在被覆盖的文件旁留下备份：
 
 ```
 %LOCALAPPDATA%\Programs\antigravity\resources\app.asar.bak-<时间戳>
@@ -82,6 +97,9 @@ patch/
   chunk_*.json           [维护用] 待翻译字符串分片
   ui_strings.json 等     [维护用] 提取产物
   test/index.html        翻译引擎测试页（浏览器直接打开）
+tools/
+  standalone_template.js 一键 exe 主程序模板
+  make_exe.js            构建 exe（Node SEA 单文件打包，需 Node >= 20）
 ```
 
 运行时会在本地生成 `backup/`、`antigravity_extracted/`、`patch/app.asar.new`，均已被 `.gitignore` 排除，请勿提交或分发这些原版专有文件。
@@ -92,6 +110,7 @@ patch/
 - 带变量的句子：编辑 `patch/dict_templates.json`，用 `${...}` 标记变量位置
 - 术语请先对照 [patch/glossary.md](patch/glossary.md) 保持一致
 - 验证引擎行为：先在浏览器打开 `patch/test/index.html` 做快速回归，再实际打补丁观察
+- 发布新版 exe：`node tools/make_exe.js`（产物在 `build/`，通过 Releases 分发）
 - 欢迎提 Issue / PR，报告漏翻、误翻或新版本适配问题
 
 ## 开源协议

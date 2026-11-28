@@ -3,3 +3,7 @@ backup/
 antigravity_extracted/
 agy_webapp/
 patch/app.asar.new
+
+# exe 构建产物（含 Node 运行时，仅通过 Releases 分发）
+build/
+node_modules/
